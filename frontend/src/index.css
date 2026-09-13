@@ -211,3 +211,19 @@ table.cm-table tr:hover td { background: rgba(168,124,31,0.05); }
   margin-top: 18px; font-size: 11.5px; color: var(--ink-soft); background: #A87C1F14;
   border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; line-height: 1.6;
 }
+.cm-diagnostics {
+  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
+}
+.cm-diagnostics-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 11.5px; color: var(--ink-soft);
+}
+.cm-diagnostics-row code {
+  background: #00000008; padding: 1px 5px; border-radius: 3px; font-size: 11px;
+  word-break: break-all;
+}
+.cm-diagnostics-ok, .cm-diagnostics-fail {
+  margin-top: 8px; padding: 8px 10px; border-radius: 4px; font-size: 11.5px; line-height: 1.5; word-break: break-word;
+}
+.cm-diagnostics-ok { background: #3F7D5714; border: 1px solid #3F7D5744; color: #3F7D57; }
+.cm-diagnostics-fail { background: #B5502E14; border: 1px solid #B5502E44; color: var(--rust); }

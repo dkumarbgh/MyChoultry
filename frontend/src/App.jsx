@@ -34,7 +34,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import { api, getToken, getStoredUser, setSession, clearSession } from "./api";
+import { api, getToken, getStoredUser, setSession, clearSession, resolveUrl } from "./api";
 
 // ---------- helpers ----------
 const fmtINR = (n) => "₹" + Math.round(n || 0).toLocaleString("en-IN");
@@ -113,6 +113,8 @@ function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [testResult, setTestResult] = useState(null);
+  const [testing, setTesting] = useState(false);
 
   async function submit(e) {
     e.preventDefault();
@@ -125,6 +127,20 @@ function Login({ onLogin }) {
       setError(err.message || "Could not sign in");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function testConnection() {
+    setTesting(true);
+    setTestResult(null);
+    const url = resolveUrl("/api/health");
+    try {
+      const data = await api.health();
+      setTestResult({ ok: true, message: `Reached ${url} — server responded: ${JSON.stringify(data)}` });
+    } catch (err) {
+      setTestResult({ ok: false, message: err.message || `Could not reach ${url}` });
+    } finally {
+      setTesting(false);
     }
   }
 
@@ -161,6 +177,20 @@ function Login({ onLogin }) {
           Demo accounts (password <strong>password123</strong>):<br />
           Super admin — 9448010001<br />
           Hall manager — 9845020002 (Ganapathi Mantapa)
+        </div>
+
+        <div className="cm-diagnostics">
+          <div className="cm-diagnostics-row">
+            <span>API target: <code>{resolveUrl("") === "" ? window.location.origin : resolveUrl("")}</code></span>
+            <button type="button" className="cm-btn small secondary" onClick={testConnection} disabled={testing}>
+              {testing ? "Testing…" : "Test connection"}
+            </button>
+          </div>
+          {testResult && (
+            <div className={testResult.ok ? "cm-diagnostics-ok" : "cm-diagnostics-fail"}>
+              {testResult.message}
+            </div>
+          )}
         </div>
       </div>
     </div>
