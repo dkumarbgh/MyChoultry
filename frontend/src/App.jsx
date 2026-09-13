@@ -24,6 +24,7 @@ import {
   Pencil,
   ScrollText,
   BarChart3,
+  Menu,
 } from "lucide-react";
 import {
   BarChart,
@@ -173,11 +174,6 @@ function Login({ onLogin }) {
             {loading ? "Signing in…" : "Sign in"}
           </button>
         </form>
-        <div className="cm-login-hint">
-          Demo accounts (password <strong>password123</strong>):<br />
-          Super admin — 9448010001<br />
-          Hall manager — 9845020002 (Ganapathi Mantapa)
-        </div>
 
         <div className="cm-diagnostics">
           <div className="cm-diagnostics-row">
@@ -313,16 +309,37 @@ function Shell({ user, onLogout }) {
     await refreshUsers();
   }
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   return (
     <div className="cm-root">
-      <div className="cm-sidebar">
+      {mobileNavOpen && <div className="cm-nav-backdrop" onClick={() => setMobileNavOpen(false)} />}
+
+      <div className="cm-mobile-topbar">
+        <button className="cm-hamburger" onClick={() => setMobileNavOpen(true)} aria-label="Open menu">
+          <Menu size={20} />
+        </button>
+        <div className="cm-brand" style={{ fontSize: 18 }}>Shubha Mangala Group</div>
+      </div>
+
+      <div className={`cm-sidebar ${mobileNavOpen ? "cm-sidebar-open" : ""}`}>
+        <button className="cm-sidebar-close" onClick={() => setMobileNavOpen(false)} aria-label="Close menu">
+          <X size={18} />
+        </button>
         <div className="cm-brand">Shubha Mangala Group</div>
         <div className="cm-brand-sub">Multi-hall choultry management</div>
         <div>
           {NAV.filter((n) => !n.superOnly || isSuperAdmin).map((n) => {
             const Icon = n.icon;
             return (
-              <div key={n.key} className={`cm-nav-item ${view === n.key ? "active" : ""}`} onClick={() => setView(n.key)}>
+              <div
+                key={n.key}
+                className={`cm-nav-item ${view === n.key ? "active" : ""}`}
+                onClick={() => {
+                  setView(n.key);
+                  setMobileNavOpen(false);
+                }}
+              >
                 <Icon size={16} />
                 {n.label}
               </div>
@@ -527,6 +544,7 @@ function Dashboard({ stats, revenueByMonth, upcoming, hallById }) {
 
         <div style={{ flex: "1 1 320px" }}>
           <div className="cm-section-title">Upcoming functions</div>
+            <div className="cm-table-wrap">
           <table className="cm-table">
             <thead>
               <tr><th>Date</th><th>Hall</th><th>Customer</th><th>Event</th></tr>
@@ -549,6 +567,7 @@ function Dashboard({ stats, revenueByMonth, upcoming, hallById }) {
               )}
             </tbody>
           </table>
+            </div>
         </div>
       </div>
     </div>
@@ -602,6 +621,7 @@ function TeamView({ users, halls, currentUserId, onAdd, onRemove, onUpdateHalls,
         <button className="cm-btn" onClick={onAdd}><Plus size={14} /> Add user</button>
       </div>
 
+            <div className="cm-table-wrap">
       <table className="cm-table">
         <thead>
           <tr><th>Name</th><th>Phone</th><th>Role</th><th>Assigned halls</th><th></th></tr>
@@ -659,6 +679,7 @@ function TeamView({ users, halls, currentUserId, onAdd, onRemove, onUpdateHalls,
           ))}
         </tbody>
       </table>
+            </div>
       <div style={{ fontSize: 12, color: "#6B6055", marginTop: 12 }}>
         Click a hall badge to grant or revoke a manager's access to that hall.
       </div>
@@ -768,6 +789,7 @@ function BookingsView({ halls, bookings, hallById, today, onNewBooking, onEditBo
       )}
 
       {mode === "list" && (
+            <div className="cm-table-wrap">
         <table className="cm-table">
           <thead>
             <tr><th>Date</th><th>Hall</th><th>Customer</th><th>Phone</th><th>Event</th><th>Total</th><th>Balance</th><th></th></tr>
@@ -795,6 +817,7 @@ function BookingsView({ halls, bookings, hallById, today, onNewBooking, onEditBo
             ))}
           </tbody>
         </table>
+            </div>
       )}
     </div>
   );
@@ -806,6 +829,7 @@ function BillingView({ bookings, hallById, onViewBill, onRecordPayment }) {
   return (
     <div>
       <div className="cm-section-title">Invoices &amp; payments</div>
+            <div className="cm-table-wrap">
       <table className="cm-table">
         <thead>
           <tr><th>Date</th><th>Hall</th><th>Customer</th><th>Total</th><th>Received</th><th>Balance</th><th>Status</th><th></th></tr>
@@ -835,6 +859,7 @@ function BillingView({ bookings, hallById, onViewBill, onRecordPayment }) {
           })}
         </tbody>
       </table>
+            </div>
     </div>
   );
 }
@@ -932,6 +957,7 @@ function ReportsView({ halls }) {
 
             <div style={{ flex: "1 1 320px" }}>
               <div className="cm-section-title">By hall</div>
+            <div className="cm-table-wrap">
               <table className="cm-table">
                 <thead>
                   <tr><th>Hall</th><th>Bookings</th><th>Collected</th></tr>
@@ -948,10 +974,12 @@ function ReportsView({ halls }) {
                 </tbody>
               </table>
             </div>
+            </div>
           </div>
 
           <div style={{ marginTop: 26 }}>
             <div className="cm-section-title">Bookings in range</div>
+            <div className="cm-table-wrap">
             <table className="cm-table">
               <thead>
                 <tr><th>Date</th><th>Hall</th><th>Customer</th><th>Event</th><th>Total</th><th>Collected</th><th>Balance</th></tr>
@@ -971,6 +999,7 @@ function ReportsView({ halls }) {
                 {data.bookings.length === 0 && <tr><td colSpan={7} className="cm-empty">No bookings in this range.</td></tr>}
               </tbody>
             </table>
+            </div>
           </div>
         </>
       )}
@@ -1023,6 +1052,7 @@ function AuditLogView() {
       {loading ? (
         <div className="cm-empty">Loading audit log…</div>
       ) : (
+            <div className="cm-table-wrap">
         <table className="cm-table">
           <thead>
             <tr><th>When</th><th>By</th><th>Action</th></tr>
@@ -1038,6 +1068,7 @@ function AuditLogView() {
             {entries.length === 0 && <tr><td colSpan={3} className="cm-empty">No activity recorded yet.</td></tr>}
           </tbody>
         </table>
+            </div>
       )}
     </div>
   );

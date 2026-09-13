@@ -135,6 +135,7 @@ body {
 .cm-btn.small { padding: 5px 10px; font-size: 12.5px; }
 
 table.cm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cm-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.cm-table th {
   text-align: left; font-weight: 600; color: var(--ink-soft);
   border-bottom: 1px solid var(--line); padding: 8px 10px; font-size: 12.5px;
@@ -207,9 +208,72 @@ table.cm-table tr:hover td { background: rgba(168,124,31,0.05); }
 }
 .cm-login-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--maroon); margin-bottom: 4px; }
 .cm-login-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 24px; }
-.cm-login-hint {
-  margin-top: 18px; font-size: 11.5px; color: var(--ink-soft); background: #A87C1F14;
-  border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; line-height: 1.6;
+/* Mobile top bar with hamburger — hidden on desktop, shown via media query below */
+.cm-mobile-topbar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  color: #FBF6ED;
+  padding: 14px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.cm-hamburger {
+  background: none; border: none; color: #FBF6ED; padding: 4px; display: flex;
+  cursor: pointer;
+}
+.cm-sidebar-close { display: none; }
+.cm-nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .cm-root { flex-direction: column; min-height: 100vh; }
+  .cm-mobile-topbar { display: flex; }
+
+  .cm-sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: min(78vw, 280px);
+    min-height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    z-index: 50;
+    box-shadow: 2px 0 16px rgba(0,0,0,0.25);
+  }
+  .cm-sidebar-open { transform: translateX(0); }
+  .cm-sidebar-close {
+    display: flex; align-self: flex-end; background: none; border: none;
+    color: #F3E7D6; margin-bottom: 10px; cursor: pointer;
+  }
+  .cm-nav-backdrop {
+    display: block;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40;
+  }
+
+  .cm-main { padding: 18px 16px; width: 100%; }
+  .cm-topbar { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cm-title { font-size: 22px; }
+
+  .cm-stat { min-width: 45%; }
+
+  .cm-row2 { flex-direction: column; gap: 0; }
+
+  .cm-modal { padding: 20px 18px; width: 94vw; }
+
+  .cm-cal-cell { min-height: 46px; padding: 3px 4px; }
+  .cm-cal-event { font-size: 9.5px; padding: 1px 3px; }
+
+  .cm-halls-grid { grid-template-columns: 1fr; }
+
+  .cm-login-wrap { padding: 16px; }
+  .cm-login-card { padding: 26px 22px; width: 100%; }
+}
+
+@media (max-width: 420px) {
+  .cm-stat { min-width: 100%; }
 }
 .cm-diagnostics {
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
