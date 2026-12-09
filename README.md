@@ -96,7 +96,4 @@ not yet hardened for production. Before a real deployment:
 
 ## License
 
-No license file is included, so all rights are reserved by default — this
-repository is not currently intended for public/open-source distribution.
-If you do want to open-source it, add a `LICENSE` file (MIT is a common
-choice for a project like this) before making the repo public.
+MIT License – see LICENSE.
